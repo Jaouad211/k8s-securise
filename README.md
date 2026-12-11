@@ -34,6 +34,14 @@ On déploie une application existante (on ne la code pas), puis on la sécurise 
 - Déploiement : Kustomize ou Helm
 - Sécurité : Trivy, Kyverno, Falco (driver eBPF moderne), Falcosidekick, Sealed Secrets
 
+## Objectifs et planning
+
+- [docs/objectifs.md](docs/objectifs.md) : problématique, 3 couches, démo en 6 étapes, définition de « terminé », ordre de sacrifice.
+- [docs/planning.md](docs/planning.md) : plan 45 h jour par jour, tableau des 54 tâches, éléments coupés.
+- [tasks/todo.md](tasks/todo.md) : cases à cocher par lot.
+
+Le plan 45 h coupe Kyverno (réactivable au J10), Falcosidekick, Cosign et ArgoCD : la stack ci-dessous est la cible complète, pas le périmètre retenu.
+
 ## Structure du dépôt
 
 ```
