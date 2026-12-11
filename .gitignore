@@ -1,0 +1,54 @@
+# ============================================================
+# Ne JAMAIS versionner de secret en clair.
+# Seuls les SealedSecrets (chiffrés) ont leur place dans Git.
+# ============================================================
+
+# --- Accès au cluster ---
+kubeconfig
+*.kubeconfig
+.kube/
+k3s.yaml
+
+# --- Secrets Kubernetes en clair (avant chiffrement par kubeseal) ---
+# Convention : un secret brut se nomme *.secret.yaml ou vit dans un dossier secrets/
+# Le résultat chiffré se nomme *-sealed.yaml et, lui, EST versionné.
+*.secret.yaml
+*.secret.yml
+secrets/
+
+# --- Clé privée du contrôleur Sealed Secrets (sauvegarde) ---
+# Si elle fuit, tous les SealedSecrets du dépôt deviennent lisibles.
+sealed-secrets-key*.yaml
+main.key
+
+# --- Clés, certificats, tokens ---
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+cosign.key
+*.token
+
+# --- Variables d'environnement ---
+.env
+.env.*
+!.env.example
+
+# --- Outils d'infra ---
+*.tfstate
+*.tfstate.*
+.terraform/
+*.retry
+
+# --- Rapports de scan locaux (la CI les publie comme artefacts) ---
+trivy-report*.json
+trivy-report*.sarif
+
+# --- Éditeurs / OS ---
+.vscode/
+.idea/
+.DS_Store
+*.swp
